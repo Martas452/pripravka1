@@ -1,0 +1,26 @@
+#include <stdio.h>
+
+int main(void) {
+    int t1 = 30;
+    int t2 = 70;
+    double dochazka = 70.0;
+
+    // student Ludvik ziska zanmku podle vysledku lepsiho testu
+    // vypisze na terminal hodnotu lepsiho z testu t1 a t2
+    // napriklad napis text "Ludvikub lepsi vysledek je 50 bodu
+
+    int vysledek = t1 > t2 ? t1 : t2;
+    printf("Ludvikuv lepsi test je za %d bodu\n", vysledek);
+
+
+    if (vysledek >= 50&& dochazka >= 80) {
+        printf("Ludvik prosel. ");
+    }
+    else if (vysledek < 50) {
+        printf("Ludvik propadl");
+    }
+
+
+
+    return 0;
+}
