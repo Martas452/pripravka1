@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+
+    // TODO osetris chybove stavy
+
+    char znaky[256];
+
+
+    puts("Zadej vysku v centimetrech: ");
+    fgets(znaky, 256,stdin);
+    const long vyska = strtol(znaky, NULL, 10);
+
+    puts("Zadej hmotnost v kilogramech: ");
+
+
+    fgets(znaky, 256,stdin);
+    const long hmotnost = strtol(znaky,NULL, 10);
+
+    printf("vyska: %ld\n","hmotnost: %ld", vyska, hmotnost);
+
+    double vyska_metry = (double)vyska / 100.0;
+
+    double bmi = (double)hmotnost / (vyska_metry * vyska_metry);
+
+    printf("bmi: %.1f\n", bmi);
+
+    puts("Konec programu, stiskni jakoukoliv klavesu pro konec.");
+    getchar();
+
+    return 0;
+}
