@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+int main(void) {
+    char znaky[256];
+
+    puts("Zadej delku strany a: ");
+    fgets(znaky, 256, stdin);
+    const long strana_a = strtol(znaky, NULL, 10);
+
+    puts("Zadej delku strany b: ");
+    fgets(znaky, 256, stdin);
+    const long strana_b = strtol(znaky, NULL, 10);
+
+    puts("Zadej delku strany c: ");
+    fgets(znaky, 256, stdin);
+    const long strana_c = strtol(znaky, NULL, 10);
+
+    // Osetreni chybovych stavu (strana musi byt vetsi než 0)
+    if (strana_a <= 0 || strana_b <= 0 || strana_c <= 0) {
+        puts("Chyba: Delka strany musi byt vetsi nez nula!");
+        puts("Konec programu, stiskni jakoukoliv klavesu pro konec.");
+        getchar();
+        return 1;
+    }
+
+    printf("a: %ld, b: %ld, c: %ld\n", strana_a, strana_b, strana_c);
+
+    puts("Konec programu, stiskni jakoukoliv klavesu pro konec.");
+    getchar();
+    return 0;
+}
