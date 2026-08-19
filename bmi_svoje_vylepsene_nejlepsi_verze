@@ -1,0 +1,49 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    // TODO osetris chybove stavy
+
+    char znaky[256];
+
+
+    puts("Zadej vysku v centimetrech: ");
+    fgets(znaky, 256,stdin);
+    const long vyska = strtol(znaky, NULL, 10);
+
+    puts("Zadej hmotnost v kilogramech: ");
+
+    if (vyska <= 0) {
+        puts("Neplatna vyska");
+        return 1;
+    }
+
+    fgets(znaky, 256,stdin);
+    const long hmotnost = strtol(znaky,NULL, 10);
+
+    printf("vyska: %ld\n","hmotnost: %ld", vyska, hmotnost);
+
+    double vyska_metry = (double)vyska / 100.0;
+
+    double bmi = (double)hmotnost / (vyska_metry * vyska_metry);
+
+    printf("bmi: %.1f\n", bmi);
+
+    if (bmi >= 40.0) {
+        puts("Morbidni obezita.");
+    } else if (bmi >= 35.0) {
+        puts("Obezita 2 stupne");
+    } else if (bmi >= 25.0) { // opraveno: pridano spravna hranice a zadny strednik
+        puts("Nadvaha");
+    } else if (bmi >= 18.5) { // opraveno: zadny strednik za zavorkou
+        puts("Normalni hmotnost");
+    } else {
+        puts("Podvaha");
+    }
+
+
+    puts("Konec programu, stiskni jakoukoliv klavesu pro konec.");
+    getchar();
+
+    return 0;
+}
